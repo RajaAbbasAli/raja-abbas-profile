@@ -8,9 +8,11 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { background: #0f172a; color: #f8fafc; display: flex; justify-content: center; padding: 20px; }
   .card { width: 100%; max-width: 440px; background: #1e293b; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-  .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
+  .header { text-align: center; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
   .header h1 { font-size: 24px; color: #38bdf8; }
   .header p { font-size: 14px; color: #94a3b8; margin-top: 5px; }
+  .save-contact-btn { width: 100%; background: linear-gradient(135deg, #0284c7, #2563eb); color: white; padding: 12px; border-radius: 12px; font-size: 15px; font-weight: bold; border: none; cursor: pointer; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+  .save-contact-btn:active { opacity: 0.9; }
   details { background: #0f172a; border-radius: 12px; margin-bottom: 12px; padding: 14px; border: 1px solid #334155; }
   summary { font-size: 16px; font-weight: bold; cursor: pointer; color: #f1f5f9; list-style: none; display: flex; justify-content: space-between; align-items: center; }
   summary::after { content: "▼"; font-size: 12px; color: #38bdf8; }
@@ -35,6 +37,9 @@
     <h1>Raja Abbas Ali</h1>
     <p>📍 Gilgit-Baltistan, Skardu (StakPa)</p>
   </div>
+
+  <!-- Save to Contacts Button -->
+  <button class="save-contact-btn" onclick="saveVCard()">👤 Save to Contacts</button>
 
   <div class="copy-msg" id="toast"></div>
 
@@ -153,6 +158,36 @@
 
   function closeQR() {
     document.getElementById('qrDisplayBox').style.display = 'none';
+  }
+
+  function saveVCard() {
+    const vcardData = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Ali;Raja Abbas;;;",
+      "FN:Raja Abbas Ali",
+      "TITLE:AI Automation Engineer",
+      "TEL;TYPE=CELL,VOICE:+923554774988",
+      "TEL;TYPE=CELL,VOICE:+923481083252",
+      "EMAIL;TYPE=PREF,INTERNET:raja.abbas614786@gmail.com",
+      "URL:https://abbasaliaiengineer.lovable.app",
+      "ADR;TYPE=HOME:;;StakPa;Skardu;Gilgit-Baltistan;;Pakistan",
+      "END:VCARD"
+    ].join("\n");
+
+    const blob = new Blob([vcardData], { type: "text/vcard" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Raja_Abbas_Ali.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    const toast = document.getElementById('toast');
+    toast.innerText = "✔ Contact file downloaded! Tap to save.";
+    setTimeout(() => { toast.innerText = ""; }, 3000);
   }
 </script>
 
