@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raja Abbas Ali - Digital Profile</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: #0f172a; color: #f8fafc; display: flex; justify-content: center; padding: 20px; }
+  .card { width: 100%; max-width: 440px; background: #1e293b; border-radius: 20px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
+  .header h1 { font-size: 24px; color: #38bdf8; }
+  .header p { font-size: 14px; color: #94a3b8; margin-top: 5px; }
+  details { background: #0f172a; border-radius: 12px; margin-bottom: 12px; padding: 14px; border: 1px solid #334155; }
+  summary { font-size: 16px; font-weight: bold; cursor: pointer; color: #f1f5f9; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "▼"; font-size: 12px; color: #38bdf8; }
+  details[open] summary::after { content: "▲"; }
+  .content { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 10px; }
+  .item { background: #1e293b; padding: 10px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  .item span { color: #cbd5e1; }
+  .btn-group { display: flex; gap: 6px; }
+  .btn { background: #0284c7; color: white; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; border: none; cursor: pointer; }
+  .btn-qr { background: #16a34a; color: white; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; border: none; cursor: pointer; }
+  .btn:active, .btn-qr:active { opacity: 0.85; }
+  .qr-box { display: none; text-align: center; background: white; padding: 15px; border-radius: 12px; margin-top: 6px; color: #0f172a; }
+  .qr-box img { width: 220px; height: 220px; object-fit: contain; border-radius: 8px; }
+  .qr-box p { font-size: 13px; font-weight: bold; margin-top: 8px; color: #0f172a; }
+  .copy-msg { text-align: center; color: #4ade80; font-size: 13px; height: 18px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <h1>Raja Abbas Ali</h1>
+    <p>📍 Gilgit-Baltistan, Skardu (Stak)</p>
+  </div>
+
+  <div class="copy-msg" id="toast"></div>
+
+  <!-- 1. Payment Accounts Section -->
+  <details open>
+    <summary>💳 Payment Accounts</summary>
+    <div class="content">
+      
+      <!-- Meezan Bank -->
+      <div class="item">
+        <span><b>Meezan Bank:</b><br>00300115606199</span>
+        <div class="btn-group">
+          <button class="btn" onclick="copyText('00300115606199', 'Meezan Bank')">Copy</button>
+          <button class="btn-qr" onclick="showQR('meezan.jpeg', 'Meezan Bank (Raast QR)')">QR</button>
+        </div>
+      </div>
+
+      <!-- JazzCash -->
+      <div class="item">
+        <span><b>JazzCash:</b><br>03481083252</span>
+        <div class="btn-group">
+          <button class="btn" onclick="copyText('03481083252', 'JazzCash')">Copy</button>
+          <button class="btn-qr" onclick="showQR('jazzcash.jpeg', 'JazzCash QR')">QR</button>
+        </div>
+      </div>
+
+      <!-- EasyPaisa -->
+      <div class="item">
+        <span><b>EasyPaisa:</b><br>03554774988</span>
+        <div class="btn-group">
+          <button class="btn" onclick="copyText('03554774988', 'EasyPaisa')">Copy</button>
+          <button class="btn-qr" onclick="showQR('easypaisa.jpeg', 'EasyPaisa QR')">QR</button>
+        </div>
+      </div>
+
+      <!-- Dynamic QR Display Area -->
+      <div class="qr-box" id="qrDisplayBox">
+        <img id="qrImg" src="" alt="Payment QR">
+        <p id="qrTitle"></p>
+        <button class="btn" style="margin-top:8px; background:#dc2626;" onclick="closeQR()">Close QR</button>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- 2. Phone & WhatsApp Section -->
+  <details>
+    <summary>📞 Contact & WhatsApp</summary>
+    <div class="content">
+      <div class="item">
+        <span><b>Primary / EasyPaisa:</b><br>03554774988</span>
+        <a class="btn" href="https://wa.me" target="_blank">WhatsApp</a>
+      </div>
+      <div class="item">
+        <span><b>Secondary / JazzCash:</b><br>03481083252</span>
+        <a class="btn" href="https://wa.me" target="_blank">WhatsApp</a>
+      </div>
+      <div class="item">
+        <span><b>Email:</b><br>raja.abbas614786@gmail.com</span>
+        <a class="btn" href="mailto:raja.abbas614786@gmail.com">Email</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3. Portfolio & Websites Section -->
+  <details>
+    <summary>🌐 Portfolio & Websites</summary>
+    <div class="content">
+      <div class="item">
+        <span><b>AI Engineer Website</b></span>
+        <a class="btn" href="https://lovable.app" target="_blank">Visit</a>
+      </div>
+      <div class="item">
+        <span><b>Portfolio Builder App</b></span>
+        <a class="btn" href="https://replit.app" target="_blank">Visit</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- 4. Social Media Links Section -->
+  <details>
+    <summary>🔗 Social Media Profiles</summary>
+    <div class="content">
+      <div class="item">
+        <span><b>LinkedIn</b></span>
+        <a class="btn" href="https://linkedin.com" target="_blank">Open</a>
+      </div>
+      <div class="item">
+        <span><b>Instagram</b></span>
+        <a class="btn" href="https://instagram.com" target="_blank">Open</a>
+      </div>
+      <div class="item">
+        <span><b>Facebook</b></span>
+        <a class="btn" href="https://facebook.com" target="_blank">Open</a>
+      </div>
+    </div>
+  </details>
+</div>
+
+<script>
+  function copyText(num, label) {
+    navigator.clipboard.writeText(num);
+    const toast = document.getElementById('toast');
+    toast.innerText = "✔ " + label + " number copied!";
+    setTimeout(() => { toast.innerText = ""; }, 2500);
+  }
+
+  function showQR(imageFile, titleText) {
+    const box = document.getElementById('qrDisplayBox');
+    const img = document.getElementById('qrImg');
+    const title = document.getElementById('qrTitle');
+    img.src = imageFile;
+    title.innerText = titleText;
+    box.style.display = 'block';
+  }
+
+  function closeQR() {
+    document.getElementById('qrDisplayBox').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
